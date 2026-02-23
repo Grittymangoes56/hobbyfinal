@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Hobby</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .toggle-feature {
+            display: none;
+        }
+
+        .featured-label {
+            display: block;
+            cursor: pointer;
+        }
+
+        .featured-label .featured-card {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+        }
+
+        .featured-label:hover .featured-card {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            background: #f9faff;
+        }
+
+        .featured-extra {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(-8px);
+            background: #eef1ff;
+            border-left: 4px solid #2b3a67;
+            border-radius: 8px;
+            margin-top: 10px;
+            padding: 0 15px;
+
+            transition:
+                max-height 0.45s ease,
+                opacity 0.35s ease,
+                transform 0.35s ease;
+        }
+
+        .toggle-feature:checked + .featured-label .featured-extra {
+            max-height: 900px;
+            opacity: 1;
+            transform: translateY(0);
+            padding: 15px;
+        }
+
+        .featured-extra img {
+            width: 100%;
+            margin-top: 12px;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        .take-btn {
+            margin-top: 15px;
+            display: inline-block;
+            background: #2b3a67;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.25s ease;
+        }
+
+        .take-btn:hover {
+            background: #42558c;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>My Hobby</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="games.html">Hobbies I Enjoy</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Welcome to My Hobby Interests</h2>
+            <p>My personal favorite hobbies that I enjoy.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <section>
+            <h2>My Top favorite hobby: Gaming. It allows me to relax and practice my skills in the most fun way imaginable with these being an example:</h2>
+
+            <div class="why-list">
+                <details id="box1">
+                    <summary>✨ A way to experience incredible stories</summary>
+                    <div class="expand-content">
+                        <p>
+                            Many games have their own creative storytelling with amazing graphics and plot.
+                            A story game that I personally like is Dispatch — a story-based game where 
+                            you choose your own outcome however you like.
+                        </p>
+
+                        <div class="img-row">
+                            <img src="Dispatch.jpg">
+                            <img src="dispatch2.webp">
+                        </div>
+                        <button class="close-btn" onclick="closeBox('box1')">Close ✖</button>
+                    </div>
+                </details>
+
+                <details id="box2">
+                    <summary>🎮 A fun challenge that improves my skills</summary>
+                    <div class="expand-content">
+                        <p>
+                            Gaming sharpens reaction time, strategy, and problem-solving skills. I personally like ROV — a 5v5 MOBA strategy game where you must work with teammates to destroy the enemy base. You need precise skill, communication, and critical thinking to gain an advantage.
+                        </p>
+                        <div class="img-row">
+                            <img src="ROV.jfif">
+                            <img src="rovgameplay.jpg">
+                        </div>
+                        <button class="close-btn" onclick="closeBox('box2')">Close ✖</button>
+                    </div>
+                </details>
+
+                <details id="box3">
+                    <summary>🌍 A chance to explore beautiful worlds</summary>
+                    <div class="expand-content">
+                        <p>
+                            Every game offers a new universe to explore, from fantasy landscapes 
+                            to sci-fi planets filled with imagination. An amazing example is Minecraft—one of my favorite games.
+                        </p>
+                        <div class="img-row">
+                            <img src="minecraft.webp">
+                            <img src="minecraftyes.jpg">
+                        </div>
+                        <button class="close-btn" onclick="closeBox('box3')">Close ✖</button>
+                    </div>
+                </details>
+
+                <details id="box4">
+                    <summary>👾 A place to meet and play with friends</summary>
+                    <div class="expand-content">
+                        <p>
+                            Online gaming helps me connect with friends, meet new people, 
+                            and create fun memories. The best example of the game I play often is ROBLOX.
+                        </p>
+                        <div class="img-row">
+                            <img src="Robloxpor.jpg">
+                            <img src="together.webp">
+                        </div>
+                        <button class="close-btn" onclick="closeBox('box4')">Close ✖</button>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+
+        <section>
+            <h2>What it means to me:</h2>
+            <p>Gaming is a major hobby for me. It keeps me engaged and gives me something fun to do in my free time. It's an excellent way to hang out with my friends as we can experience fun moments online while talking together.</p>
+        </section>
+
+
+        <section class="featured">
+            <h2>Featured Hobbies</h2>
+            <p>Here are a few more hobbies that I usually do in my free time.</p>
+
+            <div class="featured-grid">
+
+                <input type="checkbox" id="f1" class="toggle-feature">
+                <label for="f1" class="featured-label">
+                    <div class="featured-card">
+                        <img src="niceblackafricanamericanwomanfrompakistan.jfif" alt="Fortnite">
+                        <h3>Listening To Music</h3>
+                    </div>
+
+                    <div class="featured-extra">
+                        <p>I'm a major music listener and I couldn't go one day without it. it helps me relax and think of new things from amazing harmonic instruments. </p>
+                        <img src="fortnite_extra.jpg" alt="">
+                        <a href="games.html" class="take-btn">Take Me There →</a>
+                    </div>
+                </label>
+
+                <input type="checkbox" id="f2" class="toggle-feature">
+                <label for="f2" class="featured-label">
+                    <div class="featured-card">
+                        <img src="mbappesenpaioppasimida.jpg" alt="Brawl Stars">
+                        <h3>Sports</h3>
+                    </div>
+
+                    <div class="featured-extra">
+                        <p>Sports help me engage in physical activity in a fun way. I love playing football, basketball, tennis, and badminton.</p>
+                        <img src="brawl_extra.jpg" alt="">
+                        <a href="games.html" class="take-btn">Take Me There →</a>
+                    </div>
+                </label>
+
+                <input type="checkbox" id="f3" class="toggle-feature">
+                <label for="f3" class="featured-label">
+                    <div class="featured-card">
+                        <img src="peakistravelling.jpg" alt="Tomboy Simulator">
+                        <h3>Travelling</h3>
+                    </div>
+
+                    <div class="featured-extra">
+                        <p>I have been travelling ever since I was a little baby, I've gone through over 15+ countries because I just love to experience the foreign culture they have to offer around the world.</p>
+                        <img src="tomboy_extra.jpg" alt="">
+                        <a href="games.html" class="take-btn">Take Me There →</a>
+                    </div>
+                </label>
+
+            </div>
+
+            <div class="center-btn">
+                <a href="games.html" class="view-more-btn">View other hobbies</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 My Hobby Website</p>
+    </footer>
+
+    <script>
+        function closeBox(id) {
+            const box = document.getElementById(id);
+            box.open = false;
+            box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>
+

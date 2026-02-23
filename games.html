@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hobbies I Enjoy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .toggle-box { display: none; }
+
+        label { display: block; cursor: pointer; }
+
+        label .game-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        label:hover .game-card {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            background: #f9faff;
+        }
+
+        .extra-info {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(-8px);
+            background: #eef1ff;
+            border-left: 4px solid #2b3a67;
+            border-radius: 8px;
+            margin-top: 10px;
+            padding: 0 15px;
+            transition: max-height 0.4s ease, opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .toggle-box:checked + label .extra-info {
+            max-height: 600px;
+            opacity: 1;
+            transform: translateY(0);
+            padding: 15px;
+        }
+
+        .extra-info img {
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+        .game-section {
+            margin-top: 70px;
+            padding: 2rem;
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 20px;
+            box-shadow: 10px 10px 25px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .mini-game {
+            margin-top: 50px;
+        }
+
+        canvas {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-top: 10px;
+        }
+
+        .mini-game button {
+            padding: 8px 15px;
+            margin-top: 10px;
+            background: #2b3a67;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .mini-game button:hover {
+            background: #42558c;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Hobbies I Enjoy</h1>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="games.html" class="active">Favorite Hobbies</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+
+<section>
+    <h2>My Favorite Hobbies</h2>
+    <p>Click each card to reveal more information.</p>
+
+    <div class="game-list">
+        <input type="checkbox" id="hobby1" class="toggle-box">
+        <label for="hobby1">
+            <div class="game-card">
+                <img src="monkemode.jpg" alt="Listening to music">
+                <div class="game-info">
+                    <h3>Listening to Music</h3>
+                    <p>Music allows people to express emotions and personality through rhythm and sound.</p>
+                </div>
+            </div>
+
+            <div class="extra-info">
+                <p>One band I really enjoy is NewJeans. I love the relaxed but energetic vibe of their songs.</p>
+                <img src="newjeans.jpg" alt="Music band image">
+            </div>
+        </label>
+
+        <input type="checkbox" id="hobby2" class="toggle-box">
+        <label for="hobby2">
+            <div class="game-card">
+                <img src="LEBANONJAMESCHARLESTHETHIRD.webp" alt="Sports">
+                <div class="game-info">
+                    <h3>Sports</h3>
+                    <p>I enjoy physical activities like basketball, football, and badminton.</p>
+                </div>
+            </div>
+
+            <div class="extra-info">
+                <p>Basketball is my favorite sport. I'm still improving, but I really enjoy playing and practicing.</p>
+                <img src="basketballgaming.jpg" alt="Basketball image">
+            </div>
+        </label>
+
+        <input type="checkbox" id="hobby3" class="toggle-box">
+        <label for="hobby3">
+            <div class="game-card">
+                <img src="travelsuperyay.jpg" alt="Travelling">
+                <div class="game-info">
+                    <h3>Travelling</h3>
+                    <p>Travelling lets me explore new cultures, environments, and experiences.</p>
+                </div>
+            </div>
+
+            <div class="extra-info">
+                <p>Singapore is one of the countries I've visited. It is beautiful, clean, and culturally diverse.</p>
+                <img src="sengapore.webp" alt="Singapore image">
+            </div>
+        </label>
+    </div>
+</section>
+
+<section class="game-section">
+    <h2>🎮 Hobby Mini Games</h2>
+
+    <div class="mini-game">
+        <h3>🎵 Beat Tap Game</h3>
+        <p>Press SPACE when the falling block reaches the red line.</p>
+        <button onclick="startBeatGame()">Start</button>
+        <canvas id="beatCanvas" width="400" height="300"></canvas>
+        <p>Score: <span id="beatScore">0</span></p>
+    </div>
+
+    <div class="mini-game">
+        <h3>🏀 Basketball Reflex</h3>
+        <p>Click the falling ball before it reaches the bottom to score points.</p>
+        <button onclick="startBasketballGame()">Start</button>
+        <canvas id="basketCanvas" width="400" height="300"></canvas>
+        <p>Score: <span id="basketScore">0</span></p>
+    </div>
+
+    <div class="mini-game">
+        <h3>✈️ Plane Adventure</h3>
+        <p>Press SPACE to fly and avoid towers.</p>
+        <button onclick="startPlaneGame()">Start</button>
+        <canvas id="planeCanvas" width="400" height="300"></canvas>
+        <p>Score: <span id="planeScore">0</span></p>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2025 My Hobby Website</p>
+</footer>
+
+<script src="games.js"></script>
+
+</body>
+</html>
